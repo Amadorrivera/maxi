@@ -7,9 +7,7 @@
 <meta name="claude:search" content="Prototipo móvil de Maxi para clientes, para pedir viajes o comida. Incluye actividad, billetera, ajustes y perfil, en azul y blanco. Es una demostración sin mapas, pagos ni cuentas reales.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--a:#1769E8;--a2:#338BFF;--suave:#EFF6FF;--card:#fff;--bg:#F6F8FC;--ink:#172033;--mute:#788397;--line:#E5EAF2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--suave:#172b4d;--card:#171f31;--bg:#0f1523;--ink:#eef3ff;--mute:#9da8bd;--line:#29334a}}
-:root[data-theme=dark]{color-scheme:dark;--suave:#172b4d;--card:#171f31;--bg:#0f1523;--ink:#eef3ff;--mute:#9da8bd;--line:#29334a}
+:root{color-scheme:light;--a:#1129cb;--a2:#1129cb;--suave:#E6E7F6;--card:#fff;--bg:#F0F0EA;--ink:#0A0F2C;--mute:#55586B;--line:#DCDCD8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Figtree,system-ui,sans-serif}
 #app{max-width:440px;margin:auto;padding:18px 16px 110px;animation:in .25s}
@@ -19,7 +17,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0;transition:transform .15s}button:active{transform:scale(.96)}
 :focus-visible{outline:3px solid var(--a2);outline-offset:2px}
 svg.lucide{width:22px;height:22px;flex:none}
-.card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:0 4px 16px #1432640a}
+.card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:0 4px 16px #0A0F240a}
 .card>span:nth-child(2){flex:1}.card small,.mute{color:var(--mute);display:block;font-size:13px}
 .card.sel{border-color:var(--a);background:var(--suave)}
 .ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--suave);color:var(--a);flex:none}
@@ -27,7 +25,7 @@ svg.lucide{width:22px;height:22px;flex:none}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 14px}
 .srv{border-radius:24px;padding:18px;text-align:left;font-size:19px;font-weight:800;background:var(--a);color:#fff}
 .srv+.srv{background:var(--suave);color:var(--ink)}.srv svg.lucide{width:54px;height:54px;display:block;margin-bottom:22px;stroke-width:1.5}
-.buscar{display:flex;gap:12px;align-items:center;width:100%;background:var(--card);border:2px solid var(--a);border-radius:18px;padding:18px;font-size:19px;font-weight:800;box-shadow:0 8px 24px #1769e826}
+.buscar{display:flex;gap:12px;align-items:center;width:100%;background:var(--card);border:2px solid var(--a);border-radius:18px;padding:18px;font-size:19px;font-weight:800;box-shadow:0 8px 24px #1129cb26}
 .btn{display:block;width:100%;background:var(--a);color:#fff;border-radius:16px;padding:16px;font-weight:800;margin-top:12px}
 .btn.sec{background:var(--suave);color:var(--ink)}.btn:disabled{opacity:.45}
 input,select{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px;font-size:16px}
@@ -41,23 +39,23 @@ label{font-size:13px;color:var(--mute)}
 .tag{display:inline-block;background:var(--suave);color:var(--a);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:600}
 .qty{display:flex;align-items:center;gap:8px}.qty button{width:36px;height:36px;border-radius:12px;background:var(--suave);color:var(--a);font-size:20px;font-weight:800}
 .skel{height:190px;border-radius:18px;margin-bottom:10px;background:linear-gradient(90deg,var(--line),var(--card),var(--line)) 0 0/200% 100%;animation:sk 1s infinite linear}@keyframes sk{to{background-position:-200% 0}}
-.radar{width:70px;height:70px;margin:20px auto;border-radius:50%;background:var(--a);animation:ra 1.3s infinite}@keyframes ra{from{box-shadow:0 0 0 0 #338bff88}to{box-shadow:0 0 0 28px #338bff00}}
+.radar{width:70px;height:70px;margin:20px auto;border-radius:50%;background:var(--a);animation:ra 1.3s infinite}@keyframes ra{from{box-shadow:0 0 0 0 #1129cb88}to{box-shadow:0 0 0 28px #1129cb00}}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
 nav button{flex:1;max-width:88px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mute)}
 nav button span{padding:3px 14px;border-radius:20px;display:flex}nav .sel{color:var(--a)}nav .sel span{background:var(--suave)}
 .fija{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 #mapa{height:240px;border-radius:20px;overflow:hidden;background:var(--suave);display:grid;place-items:center;text-align:center;padding:0;margin-bottom:12px}
-.panel{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:26px;padding:16px 8px;margin:18px 0 12px;box-shadow:0 8px 28px #14326412}
+.panel{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:26px;padding:16px 8px;margin:18px 0 12px;box-shadow:0 8px 28px #0A0F2412}
 .serv{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:16px}.serv svg{width:96px;height:60px}
-.pill{width:100%;background:var(--card);border-radius:40px;padding:22px;font-size:24px;font-weight:800;box-shadow:0 8px 28px #1769e824;margin-bottom:14px}
-.feed{columns:2;column-gap:12px}.plato{display:block;width:100%;break-inside:avoid;background:var(--card);border-radius:18px;overflow:hidden;margin-bottom:12px;text-align:left;box-shadow:0 4px 18px #14326410}.plato>div:last-child{padding:10px 12px}.plato b{display:block}.plato .precio{color:var(--a);font-size:17px}
+.pill{width:100%;background:var(--card);border-radius:40px;padding:22px;font-size:24px;font-weight:800;box-shadow:0 8px 28px #1129cb24;margin-bottom:14px}
+.feed{columns:2;column-gap:12px}.plato{display:block;width:100%;break-inside:avoid;background:var(--card);border-radius:18px;overflow:hidden;margin-bottom:12px;text-align:left;box-shadow:0 4px 18px #0A0F2410}.plato>div:last-child{padding:10px 12px}.plato b{display:block}.plato .precio{color:var(--a);font-size:17px}
 .ph{position:relative;display:grid;place-items:center;color:#fff;overflow:hidden;height:130px}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph.alto{height:185px}.ph.mini{width:68px;height:68px;border-radius:14px;flex:none}.ph .tag{position:absolute;left:8px;top:8px;z-index:1;background:var(--a);color:#fff}
 .veh{width:74px;height:46px;flex:none}
 .qty button:last-child{background:var(--a);color:#fff}.pop{animation:pop .4s}@keyframes pop{40%{transform:scale(1.25)}}
-nav{border-radius:24px 24px 0 0;box-shadow:0 -6px 24px #14326414}nav span{transition:background .25s,transform .25s}nav .sel span{transform:translateY(-2px)}
+nav{border-radius:24px 24px 0 0;box-shadow:0 -6px 24px #0A0F2414}nav span{transition:background .25s,transform .25s}nav .sel span{transform:translateY(-2px)}
 .chip{display:inline-flex;align-items:center;gap:6px}.chip svg.lucide{width:17px;height:17px}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));max-width:408px;margin:auto;background:#172033;color:#fff;border-radius:14px;padding:12px 16px;text-align:center}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));max-width:408px;margin:auto;background:#0A0F2C;color:#fff;border-radius:14px;padding:12px 16px;text-align:center}
 #toast:empty{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -72,17 +70,17 @@ nav{border-radius:24px 24px 0 0;box-shadow:0 -6px 24px #14326414}nav span{transi
 // ===== Datos de ejemplo (futuro: API) =====
 const MODOS=[['Económico','car','Accesible para el día a día',12,4],['Cómodo','car-front','Más espacio y comodidad',17,6],['Moto','bike','Rápida, donde esté disponible',8,3]];
 const RESTS=[
-{n:'Taquería La Esquina',c:'Tacos',i:'utensils',col:'#c65d21',r:4.8,t:'25-35',e:25,p:'2x1 en aguas',m:[['Tacos al pastor (5)','Con piña, cebolla y cilantro',85],['Gringa','Tortilla de harina, pastor y queso',65],['Agua de horchata','1 litro',35]]},
-{n:'Burger Norte',c:'Hamburguesas',i:'beef',col:'#8a3b2e',r:4.6,t:'30-40',e:0,p:'Envío gratis',m:[['Clásica','Res, queso y vegetales',110],['Doble tocino','Doble carne y tocino',145],['Papas fritas','Porción mediana',45]]},
-{n:'Pizza Barrio',c:'Pizza',i:'pizza',col:'#b32d3a',r:4.7,t:'35-45',e:30,p:'',m:[['Pepperoni mediana','8 rebanadas',159],['Hawaiana mediana','Jamón y piña',165],['Refresco 2 L','Bien frío',40]]}];
+{n:'Taquería La Esquina',c:'Tacos',i:'utensils',col:'#1129cb',r:4.8,t:'25-35',e:25,p:'2x1 en aguas',m:[['Tacos al pastor (5)','Con piña, cebolla y cilantro',85],['Gringa','Tortilla de harina, pastor y queso',65],['Agua de horchata','1 litro',35]]},
+{n:'Burger Norte',c:'Hamburguesas',i:'beef',col:'#0A0F2C',r:4.6,t:'30-40',e:0,p:'Envío gratis',m:[['Clásica','Res, queso y vegetales',110],['Doble tocino','Doble carne y tocino',145],['Papas fritas','Porción mediana',45]]},
+{n:'Pizza Barrio',c:'Pizza',i:'pizza',col:'#000000',r:4.7,t:'35-45',e:30,p:'',m:[['Pepperoni mediana','8 rebanadas',159],['Hawaiana mediana','Jamón y piña',165],['Refresco 2 L','Bien frío',40]]}];
 // ===== Fotos (Wikimedia Commons) e ilustraciones propias =====
 const FOTOS={tacos:'001 Tacos de carnitas, carne asada y al pastor.jpg',gringa:'Gringas - Tamaulipas, Mexico.jpg',burger:"'Gourmet cheeseburger' - Bradleys Original Tea Hut at High Beach, Essex, England 3.jpg",clasica:'Beefburger - A114 Whips Cross Road café hut - Waltham Forest London England.jpg',papas:'French Fries.JPG',pizza:'Supreme pizza.jpg',pepperoni:'Fat Slice pepperoni pizza slice.JPG'};
 const FR=['tacos','burger','pizza'],FP={'Gringa':'gringa','Clásica':'clasica','Papas fritas':'papas','Pepperoni mediana':'pepperoni'};
 const foto=(k,i,clase='',extra='',alt='')=>{const r=RESTS[i];return `<div class="ph ${clase}" style="background:${r.col}">${ic(r.i)}${FOTOS[k]?`<img loading="lazy" alt="${esc(alt)}" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(FOTOS[k])}?width=500" onerror="this.remove()">`:''}${extra}</div>`};
-const rueda=x=>`<circle cx="${x}" cy="46" r="9" fill="#172033"/><circle cx="${x}" cy="46" r="4" fill="#dbe7ff"/>`;
-const dib={car:`<path d="M6 44V34q2-6 14-8l12-13q4-4 12-4h20q8 0 14 7l9 11q9 2 9 10v7z" fill="#1769E8"/><path d="M28 27l10-12h12v12zm28-12h9q4 0 7 4l6 8H56z" fill="#cfe0ff"/>${rueda(26)}${rueda(74)}`,
-moto:`<path d="M24 45l14-18h22l14 18H52l-6-9-10 9z" fill="#1769E8"/><path d="M60 27l-5-14h11M30 25h18" stroke="#172033" stroke-width="5" fill="none" stroke-linecap="round"/>${rueda(24)}${rueda(76)}`,
-food:`<path d="M20 26q2-20 30-20t30 20z" fill="#338BFF"/><rect x="16" y="29" width="68" height="7" rx="3" fill="#35b46f"/><rect x="18" y="38" width="64" height="9" rx="4" fill="#7a3f2a"/><path d="M20 49h60q0 9-10 9H30q-10 0-10-9z" fill="#1769E8"/>`};
+const rueda=x=>`<circle cx="${x}" cy="46" r="9" fill="#0A0F2C"/><circle cx="${x}" cy="46" r="4" fill="#F0F0EA"/>`;
+const dib={car:`<path d="M6 44V34q2-6 14-8l12-13q4-4 12-4h20q8 0 14 7l9 11q9 2 9 10v7z" fill="#1129cb"/><path d="M28 27l10-12h12v12zm28-12h9q4 0 7 4l6 8H56z" fill="#F0F0EA"/>${rueda(26)}${rueda(74)}`,
+moto:`<path d="M24 45l14-18h22l14 18H52l-6-9-10 9z" fill="#1129cb"/><path d="M60 27l-5-14h11M30 25h18" stroke="#0A0F2C" stroke-width="5" fill="none" stroke-linecap="round"/>${rueda(24)}${rueda(76)}`,
+food:`<path d="M20 26q2-20 30-20t30 20z" fill="#1129cb"/><rect x="16" y="29" width="68" height="7" rx="3" fill="#DCDCD8"/><rect x="18" y="38" width="64" height="9" rx="4" fill="#0A0F2C"/><path d="M20 49h60q0 9-10 9H30q-10 0-10-9z" fill="#1129cb"/>`};
 const dibujo=(k,c='')=>`<svg class="${c}" viewBox="0 0 100 60" aria-hidden="true">${dib[k]}</svg>`;
 const ICAT={Todo:'layout-grid',Tacos:'utensils',Hamburguesas:'beef',Pizza:'pizza'};
 // ===== Estado =====
@@ -99,7 +97,7 @@ const ic=n=>`<i data-lucide="${n}"></i>`;
 const card=(i,t,s,act,der='',sel)=>`<button class="card ${sel?'sel':''}" data-a="${act||''}">${i[0]=='<'?i:`<span class="ico">${ic(i)}</span>`}<span><b>${esc(t)}</b><small>${esc(s)}</small></span>${der}</button>`;
 const atras=(v,t)=>`<button class="back" data-a="ir:${v}">${ic('arrow-left')}Volver</button><h1>${esc(t)}</h1>`;
 const chips=(l,sel,k)=>`<div class="chips">${l.map(x=>`<button class="chip ${x==sel?'sel':''}" data-a="${k}:${x}">${k=='cat'?ic(ICAT[x]):''}${x}</button>`).join('')}</div>`;
-const mapa=p=>`<svg class="map" viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa de referencia"><path d="M0 40H300M0 120H300M60 0V160M160 0V160M250 0V160" stroke="var(--card)" stroke-width="10"/><path d="M60 40H160V120H250" fill="none" stroke="#1769E8" stroke-width="5"/><circle cx="60" cy="40" r="8" fill="#338BFF"/><circle cx="250" cy="120" r="9" fill="var(--ink)"/>${p!=null?`<circle cx="${60+p*60}" cy="40" r="10" fill="#fff" stroke="#1769E8" stroke-width="6"/>`:''}<text x="8" y="152" font-size="10" fill="var(--mute)">Mapa de ejemplo, sin GPS</text></svg>`;
+const mapa=p=>`<svg class="map" viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa de referencia"><path d="M0 40H300M0 120H300M60 0V160M160 0V160M250 0V160" stroke="var(--card)" stroke-width="10"/><path d="M60 40H160V120H250" fill="none" stroke="#1129cb" stroke-width="5"/><circle cx="60" cy="40" r="8" fill="#1129cb"/><circle cx="250" cy="120" r="9" fill="var(--ink)"/>${p!=null?`<circle cx="${60+p*60}" cy="40" r="10" fill="#fff" stroke="#1129cb" stroke-width="6"/>`:''}<text x="8" y="152" font-size="10" fill="var(--mute)">Mapa de ejemplo, sin GPS</text></svg>`;
 const precio=m=>S.ruta?Math.round(20+S.ruta.km*m[3]):0;
 const pesos=n=>n?'$'+n:'Por definir';
 const hueco='<div id="hueco"></div>';
@@ -145,7 +143,7 @@ async function trazar(){const n=++nRuta;S.ruta=null;lineas.forEach(l=>l.setMap(n
 for(const k of['origen','destino']){if(marcas[k])marcas[k].map=null;if(S.pos[k]){marcas[k]=new G.AdvancedMarkerElement({map:mapaG,position:S.pos[k],title:k});mapaG.setCenter(S.pos[k]);mapaG.setZoom(15)}}
 const{origen,destino}=S.pos;if(!origen||!destino)return;
 try{const{routes}=await G.Route.computeRoutes({origin:origen,destination:destino,travelMode:'DRIVING',fields:['path','distanceMeters','durationMillis','viewport']});if(n!=nRuta)return;const x=routes&&routes[0];if(!x)return aviso('No se encontró una ruta');
-lineas=x.createPolylines();lineas.forEach(l=>{l.setOptions({strokeColor:'#1769E8',strokeWeight:5});l.setMap(mapaG)});mapaG.fitBounds(x.viewport);S.ruta={km:x.distanceMeters/1000,min:Math.round(x.durationMillis/60000)};if(S.v=='viajes')pintar()}catch(e){fallo(String(e))}}
+lineas=x.createPolylines();lineas.forEach(l=>{l.setOptions({strokeColor:'#1129cb',strokeWeight:5});l.setMap(mapaG)});mapaG.fitBounds(x.viewport);S.ruta={km:x.distanceMeters/1000,min:Math.round(x.durationMillis/60000)};if(S.v=='viajes')pintar()}catch(e){fallo(String(e))}}
 function refrescar(){trazar();if(S.v=='destino'){for(const k of['origen','destino'])$('i-'+k).value=S[k]}else if(S.v=='viajes')pintar()}
 // Dirección escrita a coordenadas, o coordenadas a dirección
 async function ubicar(k){const t=S[k];if(!KEY||S.pos[k]||!t)return;try{await cargar();const{results}=await new G.Geocoder().geocode({address:t,region:'mx'});if(S[k]!=t)return;S.pos[k]=results[0].geometry.location.toJSON();S[k]=results[0].formatted_address;refrescar()}catch(e){fallo(String(e))}}
